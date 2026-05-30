@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>BLACK BULL BURGERS — Mais do que hambúrgueres. Uma experiência.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0D0D0D;
+    --gold: #D4AF37;
+    --gold-light: #F0D060;
+    --gold-dark: #A88C20;
+    --white: #FFFFFF;
+    --red: #C62828;
+    --red-dark: #8B0000;
+    --gray-900: #111111;
+    --gray-800: #1A1A1A;
+    --gray-700: #2A2A2A;
+    --gray-600: #3A3A3A;
+    --gray-400: #888888;
+    --gray-200: #CCCCCC;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212,175,55,0.15);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 1.5rem; letter-spacing: 0.12em;
+    color: var(--gold); text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--gray-200); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--black);
+    padding: 0.65rem 1.8rem; font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO COM IMAGEM REAL DE FUNDO (SMOKE & CARNE) */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-image {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.45) 100%), url('https://images.unsplash.com/photo-1551782450-17144efb9c50?q=80&w=2069&auto=format');
+    background-size: cover; background-position: center 30%;
+    filter: brightness(0.9) contrast(1.1);
+  }
+  .hero-grid-overlay {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(212,175,55,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-badge {
+    display: inline-block; margin-bottom: 1.5rem;
+    padding: 0.4rem 1.2rem;
+    border: 1px solid rgba(212,175,55,0.5);
+    background: rgba(0,0,0,0.3);
+    color: var(--gold); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: clamp(3.5rem, 8vw, 7.5rem);
+    line-height: 0.95; letter-spacing: -0.02em;
+    color: var(--white); margin-bottom: 0.3em;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .hero-title .gold { color: var(--gold); }
+  .hero-title .red { color: var(--red); }
+  .hero-slogan {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gray-200); margin-bottom: 1.5rem;
+  }
+  .hero-slogan span { color: var(--gold-light); }
+  .hero-desc {
+    font-size: 1.15rem; color: var(--gray-200); max-width: 560px;
+    margin: 0 auto 3rem; line-height: 1.75;
+    background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); padding: 0.5rem 1rem; border-radius: 8px;
+  }
+  .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    padding: 1rem 2.8rem; font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; display: inline-block;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 0 0 0 rgba(212,175,55,0.4);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light); transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(212,175,55,0.3);
+  }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 1rem 2.8rem; font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; display: inline-block;
+    border: 1px solid rgba(255,255,255,0.5);
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    backdrop-filter: blur(2px);
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 5rem; padding-top: 3rem;
+    border-top: 1px solid rgba(212,175,55,0.25);
+    background: rgba(0,0,0,0.3); backdrop-filter: blur(5px);
+    border-radius: 60px; width: fit-content; margin-left: auto; margin-right: auto; padding: 1.5rem 3rem;
+  }
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700; color: var(--gold); display: block;
+  }
+  .hero-stat .label { font-size: 0.8rem; color: var(--gray-200); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block; color: var(--gold);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-tag::before { content: '— '; }
+  .section-tag::after { content: ' —'; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15; margin-bottom: 1.25rem;
+  }
+  .section-title .gold { color: var(--gold); }
+  .divider { width: 60px; height: 3px; background: var(--gold); margin: 1.5rem 0; }
+  .divider.center { margin: 1.5rem auto; }
+
+  /* BENEFITS + IMAGEM DE CARNE GRELHADA */
+  #benefits { background: var(--gray-900); position: relative; }
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem; margin-top: 4rem;
+  }
+  .benefit-card {
+    padding: 2.5rem 2rem; border: 1px solid rgba(212,175,55,0.1);
+    background: rgba(26,26,26,0.85); backdrop-filter: blur(2px);
+    transition: border-color 0.3s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .benefit-card:hover { border-color: rgba(212,175,55,0.5); transform: translateY(-4px); }
+  .benefit-icon { font-size: 2.5rem; margin-bottom: 1.25rem; display: block; }
+  .benefit-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.3rem; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--white); margin-bottom: 0.75rem;
+  }
+  .benefit-text { font-size: 0.95rem; color: var(--gray-400); line-height: 1.7; }
+
+  /* WHY US — IMAGEM REAL DE COZINHA/CHEF */
+  #why {
+    background: var(--black);
+    border-top: 1px solid rgba(212,175,55,0.2);
+    border-bottom: 1px solid rgba(212,175,55,0.2);
+  }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+  .why-visual {
+    position: relative; aspect-ratio: 4/5;
+    border-radius: 12px; overflow: hidden; box-shadow: 0 25px 40px -15px black;
+  }
+  .why-real-image {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1974&auto=format') center/cover no-repeat;
+    filter: brightness(0.9) saturate(1.05);
+  }
+  .why-badge-tl {
+    position: absolute; top: 1.5rem; left: 1.5rem; z-index: 3;
+    background: var(--red); color: var(--white);
+    padding: 0.5rem 1rem; font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 4px;
+  }
+  .why-badge-br {
+    position: absolute; bottom: 1.5rem; right: 1.5rem; z-index: 3;
+    background: var(--gold); color: var(--black);
+    padding: 0.5rem 1rem; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.1em;
+    border-radius: 4px;
+  }
+  .why-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .why-item { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .why-num {
+    font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700;
+    color: rgba(212,175,55,0.3); line-height: 1; min-width: 2.5rem;
+  }
+  .why-item-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.1rem; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--white); margin-bottom: 0.3rem;
+  }
+  .why-item-text { font-size: 0.9rem; color: var(--gray-400); line-height: 1.65; }
+
+  /* MENU — IMAGEM DE CADA BURGUER REAL */
+  .burger-card {
+    background: var(--gray-800); padding: 2rem 1.5rem; text-align: left;
+    position: relative; overflow: hidden; cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.2s;
+    border-radius: 16px;
+  }
+  .burger-card:hover { transform: scale(1.02); box-shadow: 0 20px 30px -10px rgba(0,0,0,0.6);}
+  .burger-real-img {
+    width: 100%; height: 160px; object-fit: cover; border-radius: 16px; margin-bottom: 1rem;
+    border: 1px solid rgba(212,175,55,0.2); transition: all 0.2s;
+  }
+  .burger-featured-badge {
+    position: absolute; top: 1rem; left: 1rem; z-index: 2;
+    background: var(--red); color: var(--white);
+    padding: 0.3rem 1rem; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.1em;
+    border-radius: 30px;
+  }
+  .burgers-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 2rem; margin-bottom: 3rem;
+  }
+  .burger-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem; font-weight: 700; color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .burger-name span { color: var(--gold); }
+  .burger-desc { font-size: 0.9rem; color: var(--gray-400); margin-bottom: 1.2rem; line-height: 1.5; }
+  .burger-ingredients { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+  .ingredient-tag {
+    background: rgba(212,175,55,0.12); color: var(--gold);
+    padding: 0.25rem 0.7rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; border-radius: 20px;
+  }
+  .burger-footer { display: flex; align-items: center; justify-content: space-between; }
+  .burger-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.8rem; font-weight: 800; color: var(--gold);
+  }
+  .burger-order-btn {
+    background: transparent; border: 1px solid rgba(212,175,55,0.4);
+    color: var(--gold); padding: 0.5rem 1.5rem;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; border-radius: 30px; transition: all 0.2s;
+  }
+  .burger-order-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+
+  /* BRAND / HISTORIA COM IMAGEM REAL INTERIOR */
+  #brand {
+    background: linear-gradient(135deg, var(--black) 0%, var(--gray-900) 100%);
+    position: relative;
+  }
+  .brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .brand-image-side {
+    position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 30px -10px black;
+    aspect-ratio: 4/3;
+  }
+  .brand-real-photo {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.5s;
+  }
+  .brand-real-photo:hover { transform: scale(1.02);}
+  .brand-values { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  .brand-value-item { display: flex; gap: 1rem; align-items: center; }
+  .brand-value-line { width: 30px; height: 1px; background: var(--gold); }
+  .brand-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; font-style: italic;
+    color: var(--white); line-height: 1.4;
+  }
+  .brand-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+
+  /* TESTIMONIALS com imagem de fundo sutil */
+  #testimonials { background: var(--black); text-align: center; position: relative;}
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; margin-top: 2rem; }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .faq-item {
+    border: 1px solid rgba(212,175,55,0.2); background: var(--gray-800);
+    border-radius: 16px; overflow: hidden;
+  }
+  .faq-question { padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .faq-q-text { font-weight: 700; font-size: 1rem; letter-spacing: 0.02em; color: var(--white);}
+  .faq-icon { color: var(--gold); font-size: 1.4rem; }
+  .faq-answer { padding: 0 1.5rem 1.5rem; font-size: 0.9rem; color: var(--gray-400); display: none; }
+
+  /* CTA FINAL com imagem de fundo saborosa */
+  #cta-final {
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1586190848861-99aa4a171e90?q=80&w=2070&auto=format');
+    background-size: cover; background-position: center; background-attachment: fixed;
+    text-align: center; border-top: 1px solid var(--gold);
+  }
+
+  .footer-bottom { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .why-grid, .brand-grid, .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .hero-stats { padding: 1rem 1.5rem; gap: 1.5rem;}
+  }
+
+  /* animações */
+  .fade-up { animation: fadeUp 0.6s ease forwards; opacity: 0; transform: translateY(20px);}
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .benefit-card, .testi-card, .burger-card, .why-item { transition: opacity 0.5s, transform 0.4s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">BLACK <span>BULL</span></a>
+  <ul class="nav-links">
+    <li><a href="#benefits">Qualidade</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#brand">A Nossa História</a></li>
+    <li><a href="#testimonials">Avaliações</a></li>
+  </ul>
+  <a class="nav-cta" href="#cta-final">Reservar Mesa</a>
+</nav>
+
+<!-- HERO COM IMAGEM REAL -->
+<section id="hero">
+  <div class="hero-bg-image"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-badge">Hamburgueria Artesanal Premium · Lisboa</span>
+    <h1 class="hero-title">BLACK<br><span class="gold">BULL</span><br><span class="red">BURGERS</span></h1>
+    <p class="hero-slogan">Mais do que hambúrgueres. <span>Uma experiência.</span></p>
+    <p class="hero-desc">Ingredientes frescos selecionados ao dia. Receitas exclusivas. Um ambiente que transforma cada refeição num momento memorável.</p>
+    <div class="hero-buttons">
+      <a href="#cta-final" class="btn-primary">Reservar Mesa Agora</a>
+      <a href="#menu" class="btn-secondary">Ver o Menu</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">+12 000</span><span class="label">Hambúrgueres</span></div>
+    <div class="hero-stat"><span class="num">4.9★</span><span class="label">Avaliação média</span></div>
+    <div class="hero-stat"><span class="num">100%</span><span class="label">Frescos</span></div>
+    <div class="hero-stat"><span class="num">3 anos</span><span class="label">Excelência</span></div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="container">
+    <div style="text-align:center;"><span class="section-tag">O Que Nos Define</span>
+      <h2 class="section-title">Cada detalhe foi pensado <span class="gold">para ti</span></h2>
+      <div class="divider center"></div>
+      <p class="section-sub" style="margin:0 auto;">Do campo à mesa, qualidade inegociável.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card"><span class="benefit-icon">🥩</span><h3 class="benefit-title">Carne de Origem</h3><p class="benefit-text">Novilho fresco, entregue diariamente por produtores locais certificados.</p></div>
+      <div class="benefit-card"><span class="benefit-icon">🍞</span><h3 class="benefit-title">Pão Artesanal</h3><p class="benefit-text">Brioche assado na hora, macio e com textura crocante.</p></div>
+      <div class="benefit-card"><span class="benefit-icon">🔥</span><h3 class="benefit-title">Grelha a 300°C</h3><p class="benefit-text">Sellado na perfeição, suculento e saboroso.</p></div>
+      <div class="benefit-card"><span class="benefit-icon">🏆</span><h3 class="benefit-title">Reconhecidos 2024</h3><p class="benefit-text">Melhor Hamburgueria de Lisboa nominee.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US COM IMAGEM REAL DE COZINHA/CHEF -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-visual">
+        <div class="why-real-image"></div>
+        <div class="why-badge-tl">Premium Since 2022</div>
+        <div class="why-badge-br">Artesanal &amp; Local</div>
+      </div>
+      <div>
+        <span class="section-tag">Porque Escolher-nos</span>
+        <h2 class="section-title">Não fazemos hambúrgueres.<br>Criamos <span class="gold">momentos.</span></h2>
+        <div class="divider"></div>
+        <p style="color: var(--gray-400); margin-bottom:1rem;">Numa era de fast-food sem alma, a Black Bull nasceu para provar que o hambúrguer pode ser arte.</p>
+        <ul class="why-list">
+          <li class="why-item"><span class="why-num">01</span><div><div class="why-item-title">Receitas de Chefs</div><p class="why-item-text">Combinções exclusivas premiadas.</p></div></li>
+          <li class="why-item"><span class="why-num">02</span><div><div class="why-item-title">Sem Congelados</div><p class="why-item-text">Regra de ouro: só ingrediente fresco.</p></div></li>
+          <li class="why-item"><span class="why-num">03</span><div><div class="why-item-title">Ambiente Premium</div><p class="why-item-text">Luz, música, hospitalidade genuína.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU COM IMAGENS REAIS DE CADA BURGUER -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-header" style="text-align:center;">
+      <span class="section-tag">Os Mais Pedidos</span>
+      <h2 class="section-title">Os Burgers que <span class="gold">vão mudar</span> a tua perspetiva</h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="burgers-grid">
+      <div class="burger-card featured">
+        <div class="burger-featured-badge">⭐ Mais Vendido</div>
+        <img class="burger-real-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=2070&auto=format" alt="Black Bull Burger">
+        <h3 class="burger-name">The <span>Black Bull</span></h3>
+        <p class="burger-desc">Duplo smash de novilho Black Angus, cheddar envelhecido, molho BB exclusivo e cebola caramelizada.</p>
+        <div class="burger-ingredients"><span class="ingredient-tag">Black Angus</span><span class="ingredient-tag">Cheddar</span><span class="ingredient-tag">Molho BB</span></div>
+        <div class="burger-footer"><span class="burger-price">14,90€</span><button class="burger-order-btn" onclick="document.getElementById('cta-final').scrollIntoView({behavior:'smooth'})">Encomendar</button></div>
+      </div>
+      <div class="burger-card">
+        <img class="burger-real-img" src="https://images.unsplash.com/photo-1585238342024-78d387f4a707?q=80&w=2080&auto=format" alt="Golden Crown">
+        <h3 class="burger-name">Golden <span>Crown</span></h3>
+        <p class="burger-desc">Triplo smash, gruyère fundido, trufa preta e pickles artesanais de limão.</p>
+        <div class="burger-ingredients"><span class="ingredient-tag">Triplo Smash</span><span class="ingredient-tag">Gruyère</span><span class="ingredient-tag">Trufa</span></div>
+        <div class="burger-footer"><span class="burger-price">18,90€</span><button class="burger-order-btn" onclick="document.getElementById('cta-final').scrollIntoView({behavior:'smooth'})">Encomendar</button></div>
+      </div>
+      <div class="burger-card">
+        <img class="burger-real-img" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?q=80&w=2071&auto=format" alt="Red Devil">
+        <h3 class="burger-name">Red <span>Devil</span></h3>
+        <p class="burger-desc">Jalapeño fresco, molho chipotle fumado, queijo pepper jack, picante na medida.</p>
+        <div class="burger-ingredients"><span class="ingredient-tag">Jalapeño</span><span class="ingredient-tag">Chipotle</span><span class="ingredient-tag">Pepper Jack</span></div>
+        <div class="burger-footer"><span class="burger-price">13,90€</span><button class="burger-order-btn" onclick="document.getElementById('cta-final').scrollIntoView({behavior:'smooth'})">Encomendar</button></div>
+      </div>
+      <div class="burger-card">
+        <img class="burger-real-img" src="https://images.unsplash.com/photo-1525059696034-4967a8c1dca1?q=80&w=2070&auto=format" alt="Green Garden">
+        <h3 class="burger-name">Green <span>Garden</span></h3>
+        <p class="burger-desc">Burger de grão-de-bico, abacate cremoso, rúcula e tomate seco. Vegetariano.</p>
+        <div class="burger-ingredients"><span class="ingredient-tag">Grão</span><span class="ingredient-tag">Abacate</span><span class="ingredient-tag">Vegetariano</span></div>
+        <div class="burger-footer"><span class="burger-price">12,90€</span><button class="burger-order-btn" onclick="document.getElementById('cta-final').scrollIntoView({behavior:'smooth'})">Encomendar</button></div>
+      </div>
+      <div class="burger-card">
+        <img class="burger-real-img" src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?q=80&w=2070&auto=format" alt="Smoky Classic">
+        <h3 class="burger-name">Smoky <span>Classic</span></h3>
+        <p class="burger-desc">Bacon fumado artesanal, cheddar, pickles e molho mostarda & mel.</p>
+        <div class="burger-ingredients"><span class="ingredient-tag">Bacon</span><span class="ingredient-tag">Cheddar</span><span class="ingredient-tag">Mostarda & Mel</span></div>
+        <div class="burger-footer"><span class="burger-price">13,50€</span><button class="burger-order-btn" onclick="document.getElementById('cta-final').scrollIntoView({behavior:'smooth'})">Encomendar</button></div>
+      </div>
+      <div class="burger-card" style="background: rgba(212,175,55,0.05); justify-content:center; text-align:center;">
+        <span style="font-size:3rem;">📋</span>
+        <h3 class="burger-name">Menu <span>Completo</span></h3>
+        <p style="color:var(--gray-400);">Bebidas, batatas smash e sobremesas</p>
+        <a href="#cta-final" class="btn-primary" style="margin-top:1rem; display:inline-block; padding:0.6rem 1.5rem;">Ver Tudo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND / HISTÓRIA COM IMAGEM REAL DO RESTAURANTE -->
+<section id="brand">
+  <div class="container">
+    <div class="brand-grid">
+      <div>
+        <span class="section-tag">A Nossa História</span>
+        <h2 class="section-title">Nascemos da <span class="gold">paixão</span> por comer bem.</h2>
+        <div class="divider"></div>
+        <p style="color: var(--gray-400); line-height:1.7;">Em 2022, dois amigos abriram portas ao primeiro restaurante onde o hambúrguer é elevado a experiência. Ingredientes sem compromisso, grelha viva e um ambiente que acolhe.</p>
+        <div class="brand-values"><div class="brand-value-item"><div class="brand-value-line"></div><span>Honestidade nos ingredientes</span></div><div class="brand-value-item"><div class="brand-value-line"></div><span>Produtor local e sustentabilidade</span></div></div>
+      </div>
+      <div class="brand-image-side">
+        <img class="brand-real-photo" src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?q=80&w=2070&auto=format" alt="Interior do Black Bull Burgers">
+      </div>
+    </div>
+    <div class="brand-numbers" style="display:flex; gap:2rem; margin-top:3rem; justify-content:space-between;">
+      <div><span class="brand-num-val" style="font-size:2rem; color:var(--gold);">7</span><span>Produtores</span></div>
+      <div><span class="brand-num-val" style="font-size:2rem; color:var(--gold);">18m</span><span>Desenvolvimento</span></div>
+      <div><span class="brand-num-val" style="font-size:2rem; color:var(--gold);">∞</span><span>Qualidade</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testimonials-header"><span class="section-tag">O Que Dizem</span><h2 class="section-title">As palavras deles valem <span class="gold">mais que as nossas</span></h2><div class="divider center"></div></div>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Melhor hambúrguer que já comi. O Black Bull é top mundial, sério. Perfeição."</p><div class="testi-author"><div class="testi-avatar">RC</div><div><div class="testi-name">Rodrigo C.</div><div class="testi-role">Food Blogger</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Ambiente fantástico, serviço 5 estrelas. O Green Garden surpreendeu mesmo."</p><div class="testi-author"><div class="testi-avatar">MS</div><div><div class="testi-name">Mariana S.</div><div class="testi-role">Lisboa</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"The Golden Crown é uma obra-prima. Volto sempre que posso."</p><div class="testi-author"><div class="testi-avatar">PL</div><div><div class="testi-name">Pedro L.</div><div class="testi-role">Chef Amador</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div style="text-align:center;"><span class="section-tag">Perguntas Frequentes</span><h2 class="section-title">Tens perguntas. <span class="gold">Temos respostas.</span></h2><div class="divider center"></div></div>
+    <div class="faq-grid">
+      <div class="faq-item"><div class="faq-question"><span class="faq-q-text">Fazem entregas ao domicílio?</span><span class="faq-icon">+</span></div><p class="faq-answer">Sim! Uber Eats, Glovo e app própria. Embalagem especial que mantém o burger perfeito.</p></div>
+      <div class="faq-item"><div class="faq-question"><span class="faq-q-text">Têm opções sem glúten?</span><span class="faq-icon">+</span></div><p class="faq-answer">Pão sem glúten disponível, preparação em área separada.</p></div>
+      <div class="faq-item"><div class="faq-question"><span class="faq-q-text">É necessário reservar?</span><span class="faq-icon">+</span></div><p class="faq-answer">Recomendado ao fim‑de‑semana. Reserva garante mesa.</p></div>
+      <div class="faq-item"><div class="faq-question"><span class="faq-q-text">Horário de funcionamento?</span><span class="faq-icon">+</span></div><p class="faq-answer">Ter–Dom 12h–23h (Sexta/Sáb até meia-noite).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL COM IMAGEM DE FUNDO REAL -->
+<section id="cta-final">
+  <div class="container">
+    <div class="cta-final-content"><span class="section-tag">Pronto para a Experiência?</span><h2 class="cta-final-title">A tua mesa está<br><span style="color: var(--gold);">à tua espera.</span></h2>
+    <p class="cta-final-sub">Uma memória que vais querer repetir. Reserva já o teu lugar.</p>
+    <div class="cta-buttons"><a href="tel:+351210000000" class="btn-primary">📞 Reservar por Telefone</a><div class="cta-divider"></div><a href="#" class="btn-secondary">🛵 Encomendar Online</a></div>
+    <p style="margin-top:2rem; color:var(--gray-200);">Terça a Domingo · Príncipe Real, Lisboa</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid" style="max-width:1100px; margin:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:2rem; padding:2rem 0;">
+    <div><span class="footer-logo">BLACK <span>BULL</span></span><p style="color:var(--gray-400);">Desde 2022, a reinventar o hambúrguer artesanal.</p></div>
+    <div><h4 class="footer-col-title">Menu</h4><ul class="footer-links"><li><a href="#menu">The Black Bull</a></li><li><a href="#menu">Golden Crown</a></li><li><a href="#menu">Green Garden</a></li></ul></div>
+    <div><h4 class="footer-col-title">Contacto</h4><div>📍 Rua Dom Pedro V, 72 Lisboa</div><div>📞 +351 210 000 000</div></div>
+  </div>
+  <div class="footer-bottom" style="border-top:1px solid rgba(212,175,55,0.2); padding:1.5rem; text-align:center;"><span>© 2025 Black Bull Burgers. Todos os direitos reservados.</span></div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const answer = q.parentElement.querySelector('.faq-answer');
+      const icon = q.querySelector('.faq-icon');
+      const isOpen = answer.style.display === 'block';
+      document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+      document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+      if (!isOpen) { answer.style.display = 'block'; icon.textContent = '−'; }
+    });
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.benefit-card, .testi-card, .burger-card, .why-item').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(24px)'; el.style.transition = 'opacity 0.5s, transform 0.4s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
